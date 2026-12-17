@@ -34,6 +34,13 @@ Bu projede bu sınır, `rehber.py` içinde kurgulanan **Few-Shot (Örnekli) Prom
 
 ---
 
+## ⚠️ Bilinen Sınırlılıklar ve Notlar
+
+- **Base Model Davranışı:** `BILGEM-AI/Bilge-9B-base` sohbet/talimat (*instruct*) ince ayarı yapılmamış bir temel dil modelidir. Bu nedenle **Few-Shot** tamamlama sırasında nadiren verilen ilçe yerine ildeki başka bir ilçeye veya yakın bölgeye atlayabilir ya da farklı üslupta devam edebilir.
+- **Çıktı Sınırlandırması:** Metin tamamlama sırasında alakasız blokların uzamasını engellemek için çıktı uzunluğu ve paragraf yapısı sınırlandırılmıştır.
+
+---
+
 ## 📁 Proje Dosya Yapısı
 
 ```text
