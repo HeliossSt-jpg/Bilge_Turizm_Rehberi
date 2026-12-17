@@ -63,7 +63,7 @@ Bilge_Turizm_Rehberi/
 
 1. **Depoyu klonlayın ve proje klasörüne girin:**
    ```bash
-   git clone https://github.com/KULLANICI_ADIN/Bilge_Turizm_Rehberi.git
+   git clone https://github.com/HeliossSt-jpg/Bilge_Turizm_Rehberi.git
    cd Bilge_Turizm_Rehberi
    ```
 
@@ -96,7 +96,7 @@ Yerel donanımı yeterli olmayan kullanıcılar projeyi **Google Colab** üzerin
 2. Üst menüden **Çalışma zamanı -> Çalışma zamanı türünü değiştir -> GPU (T4 vb.)** seçin.
 3. Repoyu klonlayın ve bağımlılıkları kurun:
    ```bash
-   !git clone https://github.com/KULLANICI_ADIN/Bilge_Turizm_Rehberi.git
+   !git clone https://github.com/HeliossSt-jpg/Bilge_Turizm_Rehberi.git
    %cd Bilge_Turizm_Rehberi
    !pip install -q -U torch transformers accelerate bitsandbytes huggingface_hub python-dotenv
    ```
