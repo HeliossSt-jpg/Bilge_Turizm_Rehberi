@@ -121,16 +121,21 @@ Yerel donanımı yeterli olmayan kullanıcılar projeyi **Google Colab** üzerin
 
 ## 🖥️ İlk Yükleme ve Örnek Kullanım (Yerel Makine)
 
+ İlk Yükleme
 ![İlk Yükleme](assets/image.png)
 
+ Örnek kullanım
 ![Örnek Kullanım](assets/image-1.png)
 
 ---
 
 ## 🖥️ İlk Yükleme ve Örnek Kullanım (Colab)
 
+ İlk Yükleme
 ![İlk Yükleme](assets/colabimage-1.png)
 
+ İlk Yükleme Devam Fotoğrafı
 ![İlk Yükleme Devamı](assets/colabimage-2.png)
 
+ Örnek kullanım
 ![Örnek Kullanım](assets/colabimage.png)
