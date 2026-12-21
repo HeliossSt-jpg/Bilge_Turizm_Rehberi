@@ -34,6 +34,13 @@ Bu projede bu sınır, `rehber.py` içinde kurgulanan **Few-Shot (Örnekli) Prom
 
 ---
 
+## ⚠️ Bilinen Sınırlılıklar ve Notlar
+
+- **Base Model Davranışı:** `BILGEM-AI/Bilge-9B-base` sohbet/talimat (*instruct*) ince ayarı yapılmamış bir temel dil modelidir. Bu nedenle **Few-Shot** tamamlama sırasında nadiren verilen ilçe yerine ildeki başka bir ilçeye veya yakın bölgeye atlayabilir ya da farklı üslupta devam edebilir.
+- **Çıktı Sınırlandırması:** Metin tamamlama sırasında alakasız blokların uzamasını engellemek için çıktı uzunluğu ve paragraf yapısı sınırlandırılmıştır.
+
+---
+
 ## 📁 Proje Dosya Yapısı
 
 ```text
@@ -63,7 +70,7 @@ Bilge_Turizm_Rehberi/
 
 1. **Depoyu klonlayın ve proje klasörüne girin:**
    ```bash
-   git clone https://github.com/KULLANICI_ADIN/Bilge_Turizm_Rehberi.git
+   git clone https://github.com/HeliossSt-jpg/Bilge_Turizm_Rehberi.git
    cd Bilge_Turizm_Rehberi
    ```
 
@@ -96,7 +103,7 @@ Yerel donanımı yeterli olmayan kullanıcılar projeyi **Google Colab** üzerin
 2. Üst menüden **Çalışma zamanı -> Çalışma zamanı türünü değiştir -> GPU (T4 vb.)** seçin.
 3. Repoyu klonlayın ve bağımlılıkları kurun:
    ```bash
-   !git clone https://github.com/KULLANICI_ADIN/Bilge_Turizm_Rehberi.git
+   !git clone https://github.com/HeliossSt-jpg/Bilge_Turizm_Rehberi.git
    %cd Bilge_Turizm_Rehberi
    !pip install -q -U torch transformers accelerate bitsandbytes huggingface_hub python-dotenv
    ```
@@ -112,18 +119,18 @@ Yerel donanımı yeterli olmayan kullanıcılar projeyi **Google Colab** üzerin
 
 ---
 
-## 🖥️ Örnek Kullanım
+## 🖥️ İlk Yükleme ve Örnek Kullanım (Yerel Makine)
 
-```text
-============================================================
-  ANADOLU ROTA & LEZZET REHBERİ (TÜBİTAK Bilge-9B-base)
-============================================================
-Şehir adı girin (Çıkmak için 'q'): Hatay
-İlçe adı girin (Sadece şehir için boş bırakıp Enter'a basın): Antakya
+![İlk Yükleme](assets/image.png)
 
-Ne önerisi istersiniz?
-  1 - Gezilecek Yerler + Yenilecek Lezzetler (İkisi Bir Arada)
-  2 - Sadece Gezilecek Yerler
-  3 - Sadece Yenilecek Yerel Lezzetler
-Seçiminiz (1/2/3): 1
-```
+![Örnek Kullanım](assets/image-1.png)
+
+---
+
+## 🖥️ İlk Yükleme ve Örnek Kullanım (Colab)
+
+![İlk Yükleme](assets/colabimage-1.png)
+
+![İlk Yükleme Devamı](assets/colabimage-2.png)
+
+![Örnek Kullanım](assets/colabimage.png)

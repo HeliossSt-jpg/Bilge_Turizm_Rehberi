@@ -2,65 +2,70 @@ import re
 from config import load_bilge_model
 from rehber import rehber_olustur
 
+KATEGORI_HARITASI = {
+    "1": ("hepsi", "Gezilecek Yerler + Yenilecek Lezzetler (İkisi Bir Arada)"),
+    "2": ("gezi", "Sadece Gezilecek Yerler"),
+    "3": ("yemek", "Sadece Yenilecek Yerel Lezzetler"),
+}
 
-def kategori_secimi_al() -> str:
-    kategori_map = {
-        "1": "hepsi",
-        "2": "gezi",
-        "3": "yemek",
-    }
 
+def sehir_al_ve_temizle() -> str:
+    """Şehir girdisini alır; birden fazla şehir girilirse uyarır ve ilkini seçer."""
     while True:
-        print("\nNe önerisi istersiniz?")
-        print("  1 - Gezilecek Yerler + Yenilecek Lezzetler (İkisi Bir Arada)")
-        print("  2 - Sadece Gezilecek Yerler")
-        print("  3 - Sadece Yenilecek Yerel Lezzetler")
-        secim = input("Seçiminiz (1/2/3): ").strip()
+        ham = input("\nŞehir adı girin (Çıkmak için 'q'): ").strip()
+        if not ham:
+            print("[Uyarı] Lütfen en az bir şehir adı girin.")
+            continue
 
-        if secim in kategori_map:
-            return kategori_map[secim]
+        if ham.lower() == "q":
+            return "q"
 
-        if len(secim) > 1 or not secim.isdigit():
-            print("Lütfen tek bir seçim yapınız (sadece 1, 2 veya 3 giriniz).")
-        else:
-            print("Geçersiz seçim! Lütfen 1, 2 veya 3 değerlerinden birini giriniz.")
+        parcalar = [
+            p.strip()
+            for p in re.split(r"[,;/]|\bve\b", ham, flags=re.IGNORECASE)
+            if p.strip()
+        ]
+        if len(parcalar) > 1:
+            secilen = parcalar[0]
+            print(f"[Uyarı] Birden fazla şehir girildi; yalnızca ilk şehir ('{secilen}') dikkate alınacak.")
+            return secilen
+
+        return parcalar[0]
 
 
-def sehir_temizle(ham_sehir: str) -> str:
+def ilce_al_ve_temizle() -> str | None:
+    """İlçe girdisini alır; boşsa None döner, birden fazla girilirse uyarır ve ilkini alır."""
+    ham = input("İlçe adı girin (Sadece şehir için boş bırakıp Enter'a basın): ").strip()
+    if not ham:
+        return None
+
     parcalar = [
         p.strip()
-        for p in re.split(r"[,;/\s]+|\bve\b", ham_sehir, flags=re.IGNORECASE)
+        for p in re.split(r"[,;/]|\bve\b", ham, flags=re.IGNORECASE)
         if p.strip()
     ]
     if len(parcalar) > 1:
-        print(
-            f"[Uyarı] Birden fazla şehir girildi; sadece ilk şehir "
-            f"('{parcalar[0]}') üzerinden devam ediliyor."
-        )
-    return parcalar[0] if parcalar else ""
+        secilen = parcalar[0]
+        print(f"[Uyarı] Birden fazla ilçe girildi; yalnızca ilk ilçe ('{secilen}') dikkate alınacak.")
+        return secilen
+
+    return parcalar[0]
 
 
-def ilce_temizle(ham_ilce: str, max_ilce: int = 2) -> str | None:
-    if not ham_ilce.strip():
-        return None
-    parcalar = [
-        p.strip()
-        for p in re.split(r"[,;/\s]+|\bve\b", ham_ilce, flags=re.IGNORECASE)
-        if p.strip()
-    ]
-    if not parcalar:
-        return None
-    if len(parcalar) > max_ilce:
-        secilen = parcalar[:max_ilce]
-        print(
-            f"[Uyarı] Çok fazla ilçe girildi; en fazla {max_ilce} ilçe "
-            f"({', '.join(secilen)}) dikkate alınacak."
-        )
-        return ", ".join(secilen)
-    return ", ".join(parcalar)
+def kategori_al() -> str:
+    """Kullanıcıdan 1/2/3 alır ve rehber_olustur() için 'hepsi'/'gezi'/'yemek' döndürür."""
+    print("\nNe önerisi istersiniz?")
+    for kod, (_, aciklama) in KATEGORI_HARITASI.items():
+        print(f"  {kod} - {aciklama}")
+
+    while True:
+        secim = input("Seçiminiz (1/2/3): ").strip()
+        if secim in KATEGORI_HARITASI:
+            return KATEGORI_HARITASI[secim][0]
+        print("[Uyarı] Geçersiz seçim. Lütfen yalnızca 1, 2 veya 3 girin.")
 
 
-def main():
+def main() -> None:
     print("=" * 60)
     print("  ANADOLU ROTA & LEZZET REHBERİ (TÜBİTAK Bilge-9B-base)")
     print("=" * 60)
@@ -68,33 +73,29 @@ def main():
     tokenizer, model = load_bilge_model()
 
     while True:
-        print("\n" + "-" * 60)
-        ham_sehir = input("Şehir adı girin (Çıkmak için 'q'): ").strip()
-        if ham_sehir.lower() == "q":
-            print("Rehber kapatılıyor. İyi yolculuklar!")
+        sehir = sehir_al_ve_temizle()
+        if sehir == "q":
+            print("Görüşmek üzere!")
             break
 
-        sehir = sehir_temizle(ham_sehir)
-        if not sehir:
-            print("Lütfen geçerli bir şehir adı girin.")
-            continue
+        ilce = ilce_al_ve_temizle()
+        kategori = kategori_al()
 
-        ham_ilce = input("İlçe adı girin (Sadece şehir için boş bırakıp Enter'a basın): ").strip()
-        ilce = ilce_temizle(ham_ilce, max_ilce=2)
+        print("\n[Bilge-9B-base düşünüyor ve metni tamamlıyor...]")
+        try:
+            cikti = rehber_olustur(
+                tokenizer=tokenizer,
+                model=model,
+                sehir=sehir,
+                ilce=ilce,
+                kategori=kategori,
+            )
+            print("\n✨ REHBER ÖNERİSİ:")
+            print(cikti)
+        except Exception as exc:
+            print(f"\n[Hata] Öneri üretilirken bir sorun oluştu: {exc}")
 
-        kategori = kategori_secimi_al()
-
-        print("\n[Bilge-9B-base düşünüyor ve metni tamamlıyor...]\n")
-        sonuc = rehber_olustur(
-            tokenizer=tokenizer,
-            model=model,
-            sehir=sehir,
-            ilce=ilce,
-            kategori=kategori,
-        )
-
-        print("✨ REHBER ÖNERİSİ:")
-        print(sonuc)
+        print("-" * 60)
 
 
 if __name__ == "__main__":
