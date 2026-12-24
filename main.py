@@ -22,7 +22,7 @@ def sehir_al_ve_temizle() -> str:
 
         parcalar = [
             p.strip()
-            for p in re.split(r"[,;/]|\bve\b", ham, flags=re.IGNORECASE)
+            for p in re.split(r"[,;/\s]+|\bve\b", ham, flags=re.IGNORECASE)
             if p.strip()
         ]
         if len(parcalar) > 1:
