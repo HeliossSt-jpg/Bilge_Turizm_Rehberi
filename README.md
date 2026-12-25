@@ -24,7 +24,7 @@ Bu projede bu sınır, `rehber.py` içinde kurgulanan **Few-Shot (Örnekli) Prom
 ## ✨ Özellikler
 
 - **Şehir veya Şehir + İlçe Desteği:** Sadece şehir adı girilerek (ör. `Hatay`, `Çanakkale`) genel öneri alınabileceği gibi, ilçe bilgisi eklenerek (ör. `Hatay` / `Antakya`) daha nokta atışı öneriler üretilebilir.
-- **Akıllı Girdi Kontrolü:** Birden fazla şehir girilirse ilk şehir üzerinden devam eder; çoklu ilçe girişlerinde en fazla 2 ilçe dikkate alır. Kategori seçiminde yalnızca tek bir geçerli seçim (`1`, `2` veya `3`) kabul eder.
+- **Akıllı Girdi Kontrolü:** Şehir girişinde boşluk, virgül, noktalı virgül, eğik çizgi veya `ve` ile birden fazla şehir girilirse uyarı verip yalnızca ilk şehri dikkate alır. İlçe girişinde boşlukta sorun yaşanmaz; virgül, noktalı virgül, eğik çizgi veya `ve` ile birden fazla ilçe girilirse uyarı verip yalnızca ilk ilçeyi alır. Kategori seçiminde yalnızca tek bir geçerli seçim (`1`, `2` veya `3`) kabul eder.
 - **Kategori Seçimi:**
   1. Gezilecek Yerler + Yenilecek Lezzetler (İkisi Bir Arada)
   2. Sadece Gezilecek Yerler
